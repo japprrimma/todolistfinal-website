@@ -665,8 +665,10 @@ $("go").onclick = () => {
     }, 1000);
   timer();
 };
+const MAX_SECS = 90 * 60;
 const setSecs = (v) => {
-  secs = Math.max(0, v);
+  if (v > MAX_SECS) toast("Maximum is 90 minutes");
+  secs = Math.min(MAX_SECS, Math.max(0, v));
   planned = secs;
   timer();
 };
