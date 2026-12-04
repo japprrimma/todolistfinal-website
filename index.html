@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Taskly</title>
+    <link rel="icon" href="logo.png?v=2" type="image/png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,800&family=Caveat:wght@500;600&family=Bowlby+One&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-view="dashboard">
+    <div class="shell">
+      <div class="frame">
+        <aside class="side">
+          <div class="brand">
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="6" y="6" width="28" height="30" rx="5" />
+              <path
+                d="M12 15h2M12 22h2M12 29h2M19 15h9M19 22h9M19 29h9M26 3v5"
+              /></svg
+            >Taskly
+          </div>
+          <nav class="nav" id="nav">
+            <button class="on" data-go="top">
+              <i data-ic="home"></i><span>Dashboard</span>
+            </button>
+            <button data-go="todo">
+              <i data-ic="list"></i><span>List</span>
+            </button>
+            <button data-go="cal">
+              <i data-ic="calendar"></i><span>Calendar</span>
+            </button>
+            <button data-go="msg">
+              <i data-ic="mail"></i><span>Messages</span>
+            </button>
+          </nav>
+          <div class="mylist">
+            My List
+            <button id="addList" aria-label="Add list">
+              <i data-ic="plus"></i>
+            </button>
+          </div>
+          <div class="lists" id="lists"></div>
+          <div class="up">
+            <h4>Upcoming events</h4>
+            <div id="up"></div>
+          </div>
+          <div class="done-count" id="doneCount"></div>
+        </aside>
+
+        <section class="work" id="top">
+          <header class="top">
+            <label class="search"
+              ><i data-ic="search"></i
+              ><input
+                id="q"
+                placeholder="Search task…"
+                aria-label="Search tasks"
+            /></label>
+            <div class="tools">
+              <button
+                class="sq"
+                data-pbtn="settings"
+                aria-label="Settings"
+                title="Settings"
+              >
+                <i data-ic="gear"></i>
+              </button>
+              <button
+                class="sq"
+                id="exportBtn"
+                aria-label="Export tasks"
+                title="Export tasks"
+              >
+                <i data-ic="folder"></i>
+              </button>
+              <button
+                class="sq"
+                id="importBtn"
+                aria-label="Import tasks"
+                title="Import tasks"
+              >
+                <i data-ic="puzzle"></i>
+              </button>
+              <button
+                class="sq"
+                id="shareBtn"
+                aria-label="Share list"
+                title="Share list"
+              >
+                <i data-ic="share"></i>
+              </button>
+            </div>
+            <div class="pill2">
+              <button
+                data-pbtn="history"
+                aria-label="Focus history"
+                title="Focus history"
+              >
+                <i data-ic="clock"></i></button
+              ><button
+                id="bellBtn"
+                data-pbtn="bell"
+                aria-label="Notifications"
+                title="Notifications"
+              >
+                <i data-ic="bell"></i>
+              </button>
+            </div>
+            <button
+              class="avatar"
+              id="profileBtn"
+              data-pbtn="profile"
+              aria-label="Account"
+            >
+              <span>G</span><i data-ic="down"></i>
+            </button>
+          </header>
+
+          <div class="grid">
+            <div class="col">
+              <div class="panel">
+                <div class="scene hero">
+                  <div class="t">
+                    <strong id="clock">--:--</strong><small id="date"></small>
+                  </div>
+                  <blockquote
+                    class="quote"
+                    style="margin: 0; position: absolute"
+                  >
+                    <p>“You may delay,<br />but time will not.”</p>
+                    <cite>- Benjamin Franklin</cite>
+                  </blockquote>
+                </div>
+              </div>
+
+              <form class="panel" id="form" style="padding: 12px">
+                <div class="add">
+                  <i data-ic="plus"></i
+                  ><input
+                    id="title"
+                    placeholder="Add task…"
+                    maxlength="160"
+                    aria-label="Task name"
+                  /><button class="rb" type="submit" aria-label="Add task">
+                    <i data-ic="send"></i></button
+                  ><button
+                    class="rb"
+                    type="button"
+                    id="pinNew"
+                    aria-label="Pin task"
+                    aria-pressed="false"
+                  >
+                    <i data-ic="heart"></i>
+                  </button>
+                </div>
+                <div class="chips" id="chips">
+                  <label class="chip"
+                    ><i data-ic="mail"></i
+                    ><select id="list" aria-label="List">
+                      <option>Inbox</option></select
+                    ><i data-ic="down"></i
+                  ></label>
+                  <button type="button" class="chip on" data-d="now">
+                    <i data-ic="clock"></i>Now
+                  </button>
+                  <button type="button" class="chip" data-d="tom">
+                    <i data-ic="clock"></i>Tomorrow
+                  </button>
+                  <button type="button" class="chip" data-d="week">
+                    <i data-ic="clock"></i>Next week
+                  </button>
+                  <button type="button" class="chip" data-d="custom">
+                    <i data-ic="calendar"></i><span id="cLabel">Custom</span>
+                  </button>
+                  <input
+                    type="date"
+                    id="cDate"
+                    class="chip"
+                    hidden
+                    aria-label="Custom date"
+                  />
+                </div>
+              </form>
+
+              <section id="todo" class="panel" style="padding: 4px 12px 14px">
+                <div class="h2">
+                  <i data-ic="list"></i>TO-DO LIST<span id="remain"></span>
+                </div>
+                <div class="tl" id="tasks"></div>
+              </section>
+            </div>
+
+            <div class="col">
+              <section class="panel cal" id="cal">
+                <div class="ch">
+                  <button class="rd" id="prev" aria-label="Previous month">
+                    <i data-ic="left"></i>
+                  </button>
+                  <div>
+                    <h2 id="mon"></h2>
+                    <span id="yr"></span>
+                  </div>
+                  <button class="rd" id="next" aria-label="Next month">
+                    <i data-ic="right"></i>
+                  </button>
+                </div>
+                <div class="g7 wd">
+                  <span>Mon</span><span>Tue</span><span>Wed</span
+                  ><span>Thu</span><span>Fri</span><span>Sat</span
+                  ><span>Sun</span>
+                </div>
+                <div class="g7 days" id="days"></div>
+              </section>
+              <section class="panel">
+                <div class="scene focus">
+                  <h2>Focus Timer</h2>
+                  <div class="tm">
+                    <button class="rnd" id="minus" aria-label="Minus 5 minutes">
+                      <i data-ic="minus"></i>
+                    </button>
+                    <div class="dig">
+                      <input
+                        id="mm"
+                        value="00"
+                        inputmode="numeric"
+                        aria-label="Minutes"
+                      />:<input
+                        id="ss"
+                        value="00"
+                        inputmode="numeric"
+                        aria-label="Seconds"
+                      />
+                    </div>
+                    <button class="rnd" id="plus" aria-label="Plus 5 minutes">
+                      <i data-ic="plus"></i>
+                    </button>
+                  </div>
+                  <button class="start" id="go"></button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
